@@ -1,38 +1,80 @@
 
-# Basic Mathematical Operations in Python
+# Python Calculator using Functions
 
-num1 = float(input("Enter first number: "))
-num2 = float(input("Enter second number: "))
+# Addition Function
+def addition(a, b):
+    return a + b
 
-print("\nSelect Mathematical Operation:")
-print("1. Addition (+)")
-print("2. Subtraction (-)")
-print("3. Multiplication (*)")
-print("4. Division (/)")
-print("5. Modulus (%)")
 
-choice = input("Enter your choice (1-5): ")
+# Subtraction Function
+def subtraction(a, b):
+    return a - b
 
-if choice == "1":
-    print("Addition:", num1 + num2)
 
-elif choice == "2":
-    print("Subtraction:", num1 - num2)
+# Multiplication Function
+def multiplication(a, b):
+    return a * b
 
-elif choice == "3":
-    print("Multiplication:", num1 * num2)
 
-elif choice == "4":
-    if num2 != 0:
-        print("Division:", num1 / num2)
+# Division Function
+def division(a, b):
+    if b == 0:
+        return "Error: Cannot divide by zero"
+    return a / b
+
+
+# Modulus Function
+def modulus(a, b):
+    if b == 0:
+        return "Error: Cannot calculate modulus by zero"
+    return a % b
+
+
+# Exponentiation Function
+def exponentiation(a, b):
+    return a ** b
+
+
+# Main Function
+def main():
+
+    num1 = float(input("Enter first number: "))
+    num2 = float(input("Enter second number: "))
+
+    print("\nSelect Mathematical Operation:")
+    print("1. Addition (+)")
+    print("2. Subtraction (-)")
+    print("3. Multiplication (*)")
+    print("4. Division (/)")
+    print("5. Modulus (%)")
+    print("6. Exponentiation (**)")
+
+    choice = input("Enter your choice (1-6): ")
+
+    if choice == "1":
+        result = addition(num1, num2)
+
+    elif choice == "2":
+        result = subtraction(num1, num2)
+
+    elif choice == "3":
+        result = multiplication(num1, num2)
+
+    elif choice == "4":
+        result = division(num1, num2)
+
+    elif choice == "5":
+        result = modulus(num1, num2)
+
+    elif choice == "6":
+        result = exponentiation(num1, num2)
+
     else:
-        print("Error: Cannot divide by zero")
+        result = "Invalid choice!"
 
-elif choice == "5":
-    if num2 != 0:
-        print("Modulus:", num1 % num2)
-    else:
-        print("Error: Cannot calculate modulus by zero")
+    print("\nResult:", result)
 
-else:
-    print("Invalid choice!")
+
+if __name__ == "__main__":
+    main()
+
