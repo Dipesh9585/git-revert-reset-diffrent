@@ -41,6 +41,7 @@ def main():
     num1 = float(input("Enter first number: "))
     num2 = float(input("Enter second number: "))
 
+    print("*"*10)
     print("\nSelect Mathematical Operation:")
     print("1. Addition (+)")
     print("2. Subtraction (-)")
